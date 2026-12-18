@@ -1,31 +1,52 @@
 from google.adk.agents import Agent
-from google.adk.models.lite_llm import LiteLlm
+from google.genai import types
 
-import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import os
+import pandas as pd
+
+MODEL_ID = "gemini-4-hydrogen"
 
 
 # =========================================================
-# 1. USER-DEFINED TOOL
+# 1. USER-DEFINED TOOLS
 # =========================================================
 
 def read_csv() -> str:
     """
     Read the st.csv file from the same folder as agent.py.
     """
-
     file_path = os.path.join(
         os.path.dirname(__file__),
         "st.csv"
     )
-
     try:
         df = pd.read_csv(file_path)
-
         return df.to_string(index=False)
-
     except Exception as e:
         return f"Error reading CSV: {str(e)}"
+
+
+def create_chart(column: str, chart_type: str = "bar") -> str:
+    """Create a chart for one CSV column and save it as a PNG file.
+    chart_type can be 'bar', 'hist' or 'line'."""
+    df = pd.read_csv(os.path.join(os.path.dirname(__file__), "st.csv"))
+    if column not in df.columns:
+        return f"Column not found. Available columns: {list(df.columns)}"
+    out = os.path.join(os.path.dirname(__file__), f"{column}_{chart_type}.png")
+    fig, ax = plt.subplots()
+    if chart_type == "hist":
+        df[column].plot.hist(ax=ax)
+    elif chart_type == "line":
+        df[column].plot.line(ax=ax)
+    else:
+        df[column].value_counts().plot.bar(ax=ax)
+    ax.set_title(f"{column} ({chart_type})")
+    fig.savefig(out)
+    plt.close(fig)
+    return f"Chart saved at {out}"
 
 
 # =========================================================
@@ -34,16 +55,11 @@ def read_csv() -> str:
 
 csv_analyst = Agent(
     name="csv_analyst",
-
-    model=LiteLlm(
-        model="ollama_chat/gemma4:e4b",
-        temperature=0
-    ),
-
+    model=MODEL_ID,
+    generate_content_config=types.GenerateContentConfig(temperature=0),
     description="""
     Specialist agent for analyzing CSV data.
     """,
-
     instruction="""
     You are a CSV Data Analyst.
 
@@ -71,7 +87,6 @@ csv_analyst = Agent(
     After analyzing the data, provide a clear
     answer to the user.
     """,
-
     tools=[read_csv],
 )
 
@@ -82,17 +97,12 @@ csv_analyst = Agent(
 
 csv_report_agent = Agent(
     name="csv_report_agent",
-
-    model=LiteLlm(
-        model="ollama_chat/gemma4:e4b",
-        temperature=0
-    ),
-
+    model=MODEL_ID,
+    generate_content_config=types.GenerateContentConfig(temperature=0),
     description="""
     Specialist agent for creating summaries and
     reports from CSV data.
     """,
-
     instruction="""
     You are a CSV Report Specialist.
 
@@ -109,14 +119,13 @@ csv_report_agent = Agent(
     4. Highlight important findings.
     5. Create a clear summary.
     6. Provide a report with key insights.
-    7.create some charts or visualizations if possible.
+    7. Use the create_chart tool to make one chart for an important column.
 
     Use only information from the CSV.
 
     Do not invent information.
     """,
-
-    tools=[read_csv],
+    tools=[read_csv, create_chart],
 )
 
 
@@ -126,17 +135,12 @@ csv_report_agent = Agent(
 
 root_agent = Agent(
     name="csv_orchestrator",
-
-    model=LiteLlm(
-        model="ollama_chat/gemma4:e4b",
-        temperature=0
-    ),
-
+    model=MODEL_ID,
+    generate_content_config=types.GenerateContentConfig(temperature=0),
     description="""
     Main orchestrator for CSV-related questions.
     Delegates tasks to specialist agents.
     """,
-
     instruction="""
     You are the CSV Orchestrator.
 
@@ -157,6 +161,7 @@ root_agent = Agent(
        - reports
        - important findings
        - overall analysis
+       - charts
 
     Do NOT analyze the CSV yourself.
 
@@ -188,7 +193,6 @@ root_agent = Agent(
     After the specialist completes the task,
     return its answer to the user.
     """,
-
     sub_agents=[
         csv_analyst,
         csv_report_agent

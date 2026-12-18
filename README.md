@@ -1,12 +1,13 @@
-# Hands-on with Google Gemma: Build a Local CSV Analyst (Free, Private)
+# Hands-on with Google Gemini: Build a CSV Analyst (Free API Key)
 
-In this workshop you will download and run **Google Gemma** directly on your own laptop, and use it to build a private CSV Data Analyst. Everything runs on your machine — no cloud, no API key, and no cost.
+In this workshop you will get a **free Gemini API key** from Google AI Studio and use **Google Gemini** to build a multi-agent CSV Data Analyst. No GPU, no large model download, and no credit card needed.
 
-Chatting with a local model is easy, but **Gemma 4** can do much more: it can call Python functions (tools), inspect real data files, and generate charts. To demonstrate this use case, we will run `gemma4:e4b` locally with **Ollama** and use **Google ADK** as a simple Python wrapper to connect Gemma to your CSV file.
+Chatting with Gemini is easy, but **Gemini 4 Hydrogen (`gemini-4-hydrogen`)** can do much more: it can call Python functions (tools), inspect real CSV files, route tasks across specialist agents, and generate charts. We will use **Google ADK** (Agent Development Kit) to connect Gemini directly to your CSV file and run an interactive web UI.
 
-**Model:** Gemma 4 (`gemma4:e4b`)  
-**Time:** about 30 minutes  
+**Model:** Gemini 4 Hydrogen (`gemini-4-hydrogen`)  
+**Time:** about 25 minutes  
 **Level:** Beginner  
+**Cost:** Free Tier (Google AI Studio API key)
 
 ## What you will build
 
@@ -14,7 +15,7 @@ Chatting with a local model is easy, but **Gemma 4** can do much more: it can ca
 You ask a question
         |
         v
-csv_orchestrator  (the manager)
+csv_orchestrator  (the manager - gemini-4-hydrogen)
    |            |
    v            v
 csv_analyst   csv_report_agent
@@ -25,73 +26,58 @@ csv_analyst   csv_report_agent
 
 ## What you will learn
 
-- What **Google Gemma** is and why open local models matter
-- How to download and run **Gemma 4 (`gemma4:e4b`)** on your laptop with **Ollama**
-- How **Gemma's tool calling** lets a local model read files and create charts
-- How to get reliable answers from a compact local model using focused roles and `temperature=0`
+- How to get a **free Gemini API key** from **Google AI Studio** in under 2 minutes
+- How to connect **Gemini 4 Hydrogen (`gemini-4-hydrogen`)** directly to **Google ADK**
+- How **Gemini's native tool calling** lets an AI agent read CSV files and plot charts
+- How to get reliable, factual answers using focused specialist agents and `temperature=0`
 
-## Meet Google Gemma
+## Meet Google Gemini
 
-**Gemma** is a family of lightweight, open AI models from Google DeepMind. It is built from the same research and technology used to create Google's Gemini models, but with open weights so you can download it and run it on your own hardware.
+**Gemini** is Google's family of frontier multimodal AI models built by Google DeepMind. With the **Gemini Developer API** in Google AI Studio, you can start building with a **Free Tier API key** right away — no cloud billing setup required.
 
-Gemma comes in different sizes. Compact sizes like **`gemma4:e4b`** (used in this workshop) run smoothly on a normal laptop. Larger sizes can run on a workstation GPU or Google Cloud.
+In this workshop we use **`gemini-4-hydrogen`**: Google's fast, balanced Gemini 4 model with a **1M-token context window**, strong coding and agentic tool calling, and free-tier access in Google AI Studio.
 
-### Why use Gemma?
+### Why use Gemini with a Free API Key?
 
 | Benefit | What it means for you |
 |---------|-----------------------|
-| **Free to run** | No API key and no bill. Download the model once and use it as much as you want. |
-| **100% Private** | Your CSV files and sensitive company or student data never leave your laptop. |
-| **Works offline** | No internet connection needed after you download the model. |
-| **Tool calling** | Gemma 4 can trigger your Python functions to read files, run calculations, or plot charts. |
-| **Flexible** | Start locally on your laptop with Ollama, and deploy the exact same model to Google Cloud when you need scale. |
+| **Free Tier** | Generate a free API key in Google AI Studio and call `gemini-4-hydrogen` at zero cost to learn and prototype. |
+| **No heavy hardware** | Runs in Google's cloud — works smoothly even on a basic laptop with low RAM and no GPU. |
+| **Fast & accurate** | Low latency responses with strong reasoning, fewer hallucinations, and a 1M-token context window. |
+| **Native tool calling** | Gemini natively calls your Python functions to read CSV files, compute stats, or save charts — no extra LiteLLM wrapper needed. |
+| **Production ready** | Start on the free tier today, and scale smoothly to paid tier or Vertex AI whenever your app grows. |
 
-### Gemma or Gemini?
+### Gemini or Gemma?
 
-- **Gemma**: Open models you download, control, and run locally on your own machine for free.
-- **Gemini**: Google's largest frontier models, accessed through a cloud API.
+- **Gemini**: Google's cloud-hosted frontier models (like `gemini-4-hydrogen`), accessed via a free Gemini API key — fastest way to build without local hardware limits.
+- **Gemma**: Open-weights models you download and run locally on your own machine when you need 100% offline privacy.
 
-In this workshop we use **Gemma** because it gives you full privacy, zero cost, and hands-on control right on your laptop.
+In this workshop we use **Gemini** with a **free API key** so everyone can run the exact same agent in minutes on any laptop.
 
-> **Tip for local models:** A compact laptop model has fewer parameters than a giant cloud model. To get the best results from local Gemma, keep instructions short and direct, set `temperature=0`, and split big jobs into focused tasks.
+> **Tip for data analysis agents:** Setting `temperature=0` keeps Gemini's answers deterministic and grounded in the CSV data, and splitting work into specialist roles keeps prompts clean and modular.
 
 ## Key words in 1 minute
 
 | Word | Simple meaning |
 |------|----------------|
-| **Gemma (LLM)** | The AI "brain" running on your laptop that understands text and decides which tool to call. |
-| **Ollama** | A free tool that downloads and runs open models like Gemma on your computer. |
-| **Tool** | A normal Python function that Gemma can call (for example, to read a CSV file). |
-| **Agent** | Gemma paired with clear instructions and a list of Python tools it can use. |
-| **Sub-agent** | A focused Gemma setup (like number calculation vs. report writing) so the local model stays accurate. |
-| **ADK** | Google's Agent Development Kit — the Python library we use in this use case to connect Gemma to tools and a web UI. |
+| **Gemini (LLM)** | The AI "brain" (`gemini-4-hydrogen`) that understands your question and decides which tool or agent to call. |
+| **Gemini API Key** | A free secret key from Google AI Studio that lets your Python code talk to the Gemini model. |
+| **Tool** | A normal Python function that Gemini can call (for example, to read a CSV file or draw a chart). |
+| **Agent** | Gemini paired with clear instructions and a list of Python tools it can use. |
+| **Sub-agent** | A focused Gemini specialist (like number calculation vs. report writing) delegated to by a manager agent. |
+| **ADK** | Google's Agent Development Kit — the Python framework we use to connect Gemini to tools, sub-agents, and a web UI. |
 
 ---
 
-## Step 1: Run Gemma Locally with Ollama
+## Step 1: Get Your Free Gemini API Key
 
-First, let's get **Gemma 4** running on your computer before writing any Python code.
+Before writing Python code, let's get your **free Gemini API key** from Google AI Studio:
 
-1. Download and install Ollama from https://ollama.com
-2. Open your terminal and pull `gemma4:e4b`:
+1. Go to https://aistudio.google.com/apikey and sign in with your Google account.
+2. Google AI Studio automatically creates a default project and API key for new users — or click **Create API key**.
+3. Copy your key (it starts with `AIza...`).
 
-```bash
-ollama pull gemma4:e4b
-```
-
-You can also open the Ollama app and select `gemma4:e4b` directly from the model dropdown:
-
-![Ollama desktop window with gemma4:e4b selected](imgs/Ollam_window.png)
-
-3. Verify that `gemma4:e4b` is ready on your machine:
-
-```bash
-ollama list
-```
-
-![Terminal output of ollama list showing gemma4:e4b](imgs/Ollama_lists.png)
-
-Once downloaded, `gemma4:e4b` runs locally at `http://localhost:11434` without needing an internet connection.
+> **Note:** `gemini-4-hydrogen` is available **free of charge** on the Gemini Developer API Free Tier (no credit card required). Never commit your `.env` file or API key to GitHub.
 
 ## Step 2: Set Up the CSV Use Case
 
@@ -100,10 +86,10 @@ Make sure you have **Python 3.10 or higher**.
 1. Install the Python libraries:
 
 ```bash
-pip install "google-adk[extensions]" pandas matplotlib
+pip install google-adk pandas matplotlib
 ```
 
-`[extensions]` includes `LiteLLM`, which lets Python talk directly to your local Ollama Gemma server.
+Because Google ADK supports Gemini models natively via `google-genai`, you do not need Ollama or LiteLLM.
 
 2. Create the project folder:
 
@@ -122,13 +108,14 @@ my_project/
 from . import agent
 ```
 
-**`.env`** (points to your local Ollama server where Gemma is running):
+**`.env`** (paste your free Gemini API key from Google AI Studio):
 
-```
-OLLAMA_API_BASE=http://localhost:11434
+```env
+GOOGLE_GENAI_USE_VERTEXAI=FALSE
+GOOGLE_API_KEY=YOUR_FREE_GEMINI_API_KEY
 ```
 
-**`st.csv`** (sample data for Gemma to analyze — you can also replace this with your own CSV):
+**`st.csv`** (sample data for Gemini to analyze — you can also replace this with your own CSV):
 
 ```csv
 name,age,city,salary
@@ -139,18 +126,20 @@ Kabir,26,Delhi,60000
 Sana,23,Pune,42000
 ```
 
-## Step 3: Give Gemma a Tool to Read the CSV
+## Step 3: Give Gemini a Tool to Read the CSV
 
-By itself, an AI model only sees the text you send it — it cannot open files on your disk. However, **Gemma 4 supports tool calling**: if you give it a Python function, Gemma reads the function's **docstring** to understand what the function does and calls it automatically when needed.
+By itself, an AI model only sees the text you send it — it cannot open files on your disk. However, **Gemini supports native tool calling**: if you give it a Python function, Gemini reads the function's **docstring** to understand what the function does and calls it automatically when needed.
 
 Open `agent.py` and write the `read_csv` tool:
 
 ```python
 from google.adk.agents import Agent
-from google.adk.models.lite_llm import LiteLlm
+from google.genai import types
 
 import pandas as pd
 import os
+
+MODEL_ID = "gemini-4-hydrogen"
 
 
 def read_csv() -> str:
@@ -163,16 +152,17 @@ def read_csv() -> str:
         return f"Error reading CSV: {str(e)}"
 ```
 
-**How Gemma uses this:** Always write a clear docstring (`"""Read the st.csv file..."""`). Gemma reads that sentence to decide when to call `read_csv()`.
+**How Gemini uses this:** Always write a clear docstring (`"""Read the st.csv file..."""`). Gemini reads that description to decide when to call `read_csv()`.
 
-## Step 4: Configure Gemma as a Data Analyst
+## Step 4: Configure Gemini as a Data Analyst
 
-Now let's connect `gemma4:e4b` to the `read_csv` tool and give it clear instructions for answering number questions:
+Now let's connect `gemini-4-hydrogen` to the `read_csv` tool and give it clear instructions for answering number questions:
 
 ```python
 csv_analyst = Agent(
     name="csv_analyst",
-    model=LiteLlm(model="ollama_chat/gemma4:e4b", temperature=0),
+    model=MODEL_ID,
+    generate_content_config=types.GenerateContentConfig(temperature=0),
     description="Specialist agent for analyzing CSV data.",
     instruction="""
     You are a CSV Data Analyst.
@@ -185,12 +175,12 @@ csv_analyst = Agent(
 )
 ```
 
-Two important settings for local Gemma:
+Two important settings for Gemini in ADK:
 
-- **`ollama_chat/gemma4:e4b`** : Always use the `ollama_chat/` prefix (not plain `ollama/`). This uses Gemma's structured chat template so tool calls work cleanly without loops.
-- **`temperature=0`** : Keeps Gemma's output steady and factual, which is essential when working with numbers and CSV rows.
+- **`model="gemini-4-hydrogen"`** : Pass the Gemini model name directly as a string. ADK automatically reads `GOOGLE_API_KEY` from your `.env` file.
+- **`temperature=0`** : Keeps Gemini's output steady and factual, which is essential when working with numbers and CSV rows.
 
-## Step 5: Test Gemma in the Browser (Optional)
+## Step 5: Test Gemini in the Browser (Optional)
 
 Temporarily add this at the bottom of `agent.py`:
 
@@ -204,15 +194,15 @@ Run from `my_project/`:
 adk web
 ```
 
-Open http://localhost:8000, pick `csv_agent`, and ask Gemma:
+Open http://localhost:8000, pick `csv_agent`, and ask Gemini:
 
 > What is the average age?
 
-You will see Gemma call `read_csv`, inspect the 5 rows, and calculate the exact average age. Remove the temporary `root_agent = csv_analyst` line before the next step.
+You will see Gemini call `read_csv`, inspect the 5 rows, and calculate the exact average age. Remove the temporary `root_agent = csv_analyst` line before the next step.
 
-## Step 6: Let Gemma Create Charts & Reports
+## Step 6: Let Gemini Create Charts & Reports
 
-Gemma can also pass arguments to a Python function — for example, choosing which column to plot and what chart type to use. Add `create_chart` near `read_csv`:
+Gemini can also pass arguments to a Python function — for example, choosing which column to plot and what chart type to use. Add `create_chart` near `read_csv`:
 
 ```python
 import matplotlib
@@ -240,12 +230,13 @@ def create_chart(column: str, chart_type: str = "bar") -> str:
     return f"Chart saved at {out}"
 ```
 
-Now configure a second Gemma role focused on writing summaries and generating charts:
+Now configure a second Gemini specialist agent focused on writing summaries and generating charts:
 
 ```python
 csv_report_agent = Agent(
     name="csv_report_agent",
-    model=LiteLlm(model="ollama_chat/gemma4:e4b", temperature=0),
+    model=MODEL_ID,
+    generate_content_config=types.GenerateContentConfig(temperature=0),
     description="Specialist agent for creating summaries and reports from CSV data.",
     instruction="""
     You are a CSV Report Specialist.
@@ -261,16 +252,15 @@ csv_report_agent = Agent(
 )
 ```
 
-**Why split work across two Gemma roles?** Compact local models like `gemma4:e4b` perform much better when each prompt has a single, clear job instead of one long instruction trying to do everything at once.
+## Step 7: Use Gemini to Route Questions
 
-## Step 7: Use Gemma to Route Questions
-
-Finally, we use `gemma4:e4b` as the main entry point (`root_agent`) that reads the user's question and routes it to either the analyst role or the report role:
+Finally, we use `gemini-4-hydrogen` as the main entry point (`root_agent`) that reads the user's question and routes it to either the analyst specialist or the report specialist:
 
 ```python
 root_agent = Agent(
     name="csv_orchestrator",
-    model=LiteLlm(model="ollama_chat/gemma4:e4b", temperature=0),
+    model=MODEL_ID,
+    generate_content_config=types.GenerateContentConfig(temperature=0),
     description="Main manager for CSV questions. Delegates to specialists.",
     instruction="""
     You are the CSV Orchestrator. You have two specialists:
@@ -290,48 +280,47 @@ root_agent = Agent(
 )
 ```
 
-**Why few-shot examples matter for Gemma:** Including the 4 short examples in the instruction helps a compact model like `gemma4:e4b` route questions with high accuracy.
-
-## Step 8: Run and Test the Full Gemma System
+## Step 8: Run and Test the Full Gemini System
 
 ```bash
 adk web
 ```
 
-Ask Gemma these questions in order:
+Ask Gemini these questions in order:
 
-| Question you ask | Which Gemma role answers |
-|------------------|--------------------------|
+| Question you ask | Which Gemini agent answers |
+|------------------|----------------------------|
 | How many students are there? | `csv_analyst` |
 | Which student has the highest salary? | `csv_analyst` |
 | Give me a summary of the CSV with a chart | `csv_report_agent` |
 
-Open the **Trace/Events** tab in the left panel to watch how `gemma4:e4b` routes your request, calls `read_csv` and `create_chart`, and writes the final response — all running locally on your laptop.
+Open the **Trace/Events** tab in the left panel to watch how `gemini-4-hydrogen` routes your request, calls `read_csv` and `create_chart`, and writes the final response using your free Gemini API key.
 
-![Browser view showing csv_orchestrator graph and Gemma response](imgs/After%20Run.png)
+![Browser view showing csv_orchestrator graph and agent response](imgs/After%20Run.png)
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---------|-----|
-| Cannot connect to Ollama | Check that Ollama is running: `ollama list` |
-| Gemma model not found | Run `ollama pull gemma4:e4b` again |
-| Gemma answers without calling the tool | Keep `temperature=0` and keep "ALWAYS use the read_csv tool" in the instruction |
-| Wrong specialist is picked | Make the `description` of each role clearer |
-| `csv_agent` not visible in the UI | Check `__init__.py` and run `adk web` from the parent folder |
+| `API key not valid` / `401` / `403` | Double-check `GOOGLE_API_KEY` in `csv_agent/.env`, remove extra spaces, and keep `GOOGLE_GENAI_USE_VERTEXAI=FALSE` |
+| `429 Resource Exhausted` (rate limit) | The free tier has per-minute limits. Wait 30–60 seconds and try again, or switch `MODEL_ID` to `gemini-3.5-flash-lite` |
+| Gemini answers without calling the tool | Keep `temperature=0` and keep "ALWAYS use the read_csv tool" in the instruction |
+| Wrong specialist is picked | Make the `description` and routing examples of each role clearer |
+| `csv_agent` not visible in the UI | Check `__init__.py` and run `adk web` from the parent folder (`my_project/`) |
 
-## Ideas to try next with Gemma
+## Ideas to try next with Gemini
 
-1. **Try a bigger or smaller Gemma model:** Pull another Gemma size in Ollama, change the model name in `LiteLlm`, and compare speed and answers on your laptop.
-2. **Bring your own CSV:** Replace `st.csv` with your own dataset and test what questions `gemma4:e4b` can answer.
-3. **Add a data-cleaning role:** Create a third Gemma role that checks for missing values in the CSV.
+1. **Try another Gemini model:** Change `MODEL_ID` to `gemini-3.5-flash-lite` for ultra-fast responses, or `gemini-4-neon` for deeper analysis, and compare the results.
+2. **Bring your own CSV:** Replace `st.csv` with your own dataset (sales, attendance, marks) and test what insights Gemini finds.
+3. **Add a data-cleaning specialist:** Create a third Gemini sub-agent that detects missing values and duplicate rows in the CSV.
+4. **Try offline local mode:** Want 100% offline privacy later? Swap the model string for local Gemma 4 via Ollama + `LiteLlm`.
 
 ## Learn more
 
-- Google Gemma models on Ollama: https://ollama.com/library/gemma4
-- Using Gemma with ADK: https://adk.dev/agents/models/google-gemma
-- Using Ollama with ADK: https://google.github.io/adk-docs/agents/models/ollama
-- Official Google codelab (Gemini + Gemma on Cloud Run): https://codelabs.developers.google.com/next26/multi-agent-system
+- Get a Free Gemini API Key (Google AI Studio): https://aistudio.google.com/apikey
+- Gemini API Quickstart & Docs: https://aistudio.google.com/docs/get-started
+- Google ADK Quickstart: https://google.github.io/adk-docs/get-started/quickstart/
+- Using Gemini Models with ADK: https://google.github.io/adk-docs/agents/models/
 
 ---
 
